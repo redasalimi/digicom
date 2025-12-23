@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/assets/css/contact.css">
+    <!--FONT AWESOME-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <!--GOOGLE FONTS-->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Play&display=swap" rel="stylesheet">
+
+    <title>DigiCom Agency</title>
+</head>
+<body>
+    <div id="header"></div>
+    <main class="contact-devis">
+        <!-- Page Contact/Devis -->
+        <div id="contact" class="page">
+            <h2>Demander un Devis</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem;">
+                Parlez-nous de votre projet et obtenez une estimation budgétaire personnalisée.
+            </p>
+
+            <form id="devisForm">
+                <div class="form-group">
+                    <label for="nom">Nom complet *</label>
+                    <input type="text" id="nom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telephone">Téléphone</label>
+                    <input type="tel" id="telephone">
+                </div>
+
+                <div class="form-group">
+                    <label for="entreprise">Entreprise *</label>
+                    <input type="text" id="entreprise" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Services souhaités *</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" value="5000" onchange="calculateBudget()">
+                            <label>Stratégie Digitale (5 000 MAD)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" value="4000" onchange="calculateBudget()">
+                            <label>Design UX/UI (4 000 MAD)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" value="8000" onchange="calculateBudget()">
+                            <label>Développement Web (8 000 MAD)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" value="3500" onchange="calculateBudget()">
+                            <label>Marketing Digital (3 500 MAD)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" value="3000" onchange="calculateBudget()">
+                            <label>SEO & Content (3 000 MAD)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" value="6000" onchange="calculateBudget()">
+                            <label>Branding (6 000 MAD)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description du projet *</label>
+                    <textarea id="description" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="deadline">Deadline souhaitée</label>
+                    <input type="date" id="deadline">
+                </div>
+
+                <div class="budget-display" id="budgetDisplay">
+                    <h3>Budget Estimé</h3>
+                    <div class="budget-amount" id="budgetAmount">0 MAD</div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button type="submit" class="submit-btn">Envoyer la demande</button>
+                </div>
+            </form>
+        </div>
+
+        <script>
+            function calculateBudget() {
+                const checkboxes = document.querySelectorAll(
+                    '.checkbox-group input[type="checkbox"]'
+                );
+                let total = 0;
+
+                checkboxes.forEach(cb => {
+                    if (cb.checked) {
+                        total += parseInt(cb.value);
+                    }
+                });
+
+                document.getElementById('budgetAmount').textContent =
+                    total.toLocaleString() + ' MAD';
+            }
+
+            document.getElementById('devisForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                const nom = document.getElementById('nom').value;
+                const email = document.getElementById('email').value;
+                const budget = document.getElementById('budgetAmount').textContent;
+
+                alert(
+                    `Merci ${nom} !\n\nVotre demande a été envoyée.\nBudget estimé : ${budget}\nContact : ${email}`
+                );
+
+                this.reset();
+                calculateBudget();
+            });
+
+            calculateBudget();
+        </script>
+
+    </main>
+    <div id="footer"></div>
+
+    <script src="../app.js" defer></script>
+</body>
+</html>

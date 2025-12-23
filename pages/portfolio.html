@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="/styles.css">
+     <link rel="stylesheet" href="/assets/css/portfolio.css">
+    <!--FONT AWESOME-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <!--GOOGLE FONTS-->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Play&display=swap" rel="stylesheet">
+
+    <title>DigiCom Agency</title>
+</head>
+<body>
+    <div id="header"></div>
+    <main>
+        <section id="portfolio">
+            <h2>Notre Portfolio</h2>
+            <p class="portfolio-intro">
+                Découvrez quelques-uns de nos projets récents réalisés pour nos clients.
+            </p>
+
+            <!-- Filter buttons -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterPortfolio('all', this)">Tous</button>
+                <button class="filter-btn" onclick="filterPortfolio('web', this)">Web</button>
+                <button class="filter-btn" onclick="filterPortfolio('mobile', this)">Mobile</button>
+                <button class="filter-btn" onclick="filterPortfolio('branding', this)">Branding</button>
+                <button class="filter-btn" onclick="filterPortfolio('marketing', this)">Marketing</button>
+            </div>
+
+            <!-- Portfolio grid -->
+            <div class="portfolio-grid">
+                <div class="portfolio-card" data-type="web">
+                    <div class="portfolio-img">🛍️</div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-tag">Web</span>
+                        <h3>E-commerce Mode</h3>
+                        <p>Plateforme e-commerce moderne avec augmentation des ventes.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-card" data-type="mobile">
+                    <div class="portfolio-img">📱</div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-tag">Mobile</span>
+                        <h3>Application Fitness</h3>
+                        <p>Application mobile de coaching sportif personnalisé.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-card" data-type="branding">
+                    <div class="portfolio-img">🎨</div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-tag">Branding</span>
+                        <h3>Identité Visuelle</h3>
+                        <p>Création d’une identité moderne et cohérente.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-card" data-type="marketing">
+                    <div class="portfolio-img">📢</div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-tag">Marketing</span>
+                        <h3>Campagne Social Media</h3>
+                        <p>Campagne digitale avec fort taux d’engagement.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-card" data-type="web">
+                    <div class="portfolio-img">🍽️</div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-tag">Web</span>
+                        <h3>Site Restaurant</h3>
+                        <p>Site vitrine avec réservation en ligne.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-card" data-type="marketing">
+                    <div class="portfolio-img">🔍</div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-tag">Marketing</span>
+                        <h3>SEO Avancé</h3>
+                        <p>Optimisation SEO avec résultats rapides.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <div id="footer"></div>
+
+    <script src="../app.js" defer></script>
+</body>
+</html>
